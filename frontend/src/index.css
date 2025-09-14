@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* InfoCampus Dark Theme Design System */
+
+@layer base {
+  :root {
+    /* InfoCampus Dark Color Palette */
+    --gray-900: 0 0% 6.7%;     /* #111111 */
+    --gray-850: 0 0% 11.8%;    /* #1e1e1e */
+    --gray-800: 0 0% 16.5%;    /* #2a2a2a */
+    --gray-700: 0 0% 23.5%;    /* #3c3c3c */
+    --gray-600: 0 0% 29.0%;    /* #4a4a4a */
+    --gray-500: 0 0% 36.9%;    /* #5e5e5e */
+    --gray-400: 0 0% 48.2%;    /* #7b7b7b */
+    --gray-300: 0 0% 61.6%;    /* #9d9d9d */
+    --gray-200: 0 0% 75.7%;    /* #c1c1c1 */
+    --gray-100: 0 0% 88.6%;    /* #e2e2e2 */
+
+    /* Semantic tokens for dark theme */
+    --background: var(--gray-900);
+    --foreground: var(--gray-100);
+
+    --card: var(--gray-850);
+    --card-foreground: var(--gray-100);
+
+    --popover: var(--gray-800);
+    --popover-foreground: var(--gray-100);
+
+    --primary: var(--gray-100);
+    --primary-foreground: var(--gray-900);
+
+    --secondary: var(--gray-800);
+    --secondary-foreground: var(--gray-200);
+
+    --muted: var(--gray-800);
+    --muted-foreground: var(--gray-400);
+
+    --accent: var(--gray-700);
+    --accent-foreground: var(--gray-200);
+
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: var(--gray-100);
+
+    --border: var(--gray-700);
+    --input: var(--gray-800);
+    --ring: var(--gray-500);
+
+    --radius: 0.75rem;
+
+    /* Chat specific colors */
+    --chat-bubble-user: var(--gray-700);
+    --chat-bubble-bot: var(--gray-800);
+    --chat-input-bg: var(--gray-850);
+    --chat-suggestion: var(--gray-800);
+
+    /* Sidebar colors */
+    --sidebar-background: var(--gray-850);
+    --sidebar-foreground: var(--gray-200);
+    --sidebar-border: var(--gray-700);
+    --sidebar-hover: var(--gray-800);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--gray-800)), hsl(var(--gray-700)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--gray-850)), hsl(var(--gray-800)));
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .light {
+    /* Light theme color palette */
+    --gray-900: 0 0% 98%;      /* #fafafa */
+    --gray-850: 0 0% 96%;      /* #f5f5f5 */
+    --gray-800: 0 0% 91%;      /* #e8e8e8 */
+    --gray-700: 0 0% 85%;      /* #d9d9d9 */
+    --gray-600: 0 0% 71%;      /* #b5b5b5 */
+    --gray-500: 0 0% 53%;      /* #878787 */
+    --gray-400: 0 0% 40%;      /* #666666 */
+    --gray-300: 0 0% 25%;      /* #404040 */
+    --gray-200: 0 0% 15%;      /* #262626 */
+    --gray-100: 0 0% 9%;       /* #171717 */
+
+    /* Semantic tokens for light theme */
+    --background: 0 0% 100%;
+    --foreground: var(--gray-100);
+
+    --card: 0 0% 100%;
+    --card-foreground: var(--gray-100);
+
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--gray-100);
+
+    --primary: var(--gray-100);
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: var(--gray-850);
+    --secondary-foreground: var(--gray-200);
+
+    --muted: var(--gray-850);
+    --muted-foreground: var(--gray-500);
+
+    --accent: var(--gray-850);
+    --accent-foreground: var(--gray-200);
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: var(--gray-700);
+    --input: var(--gray-850);
+    --ring: var(--gray-500);
+
+    /* Chat specific colors for light theme */
+    --chat-bubble-user: var(--gray-850);
+    --chat-bubble-bot: var(--gray-800);
+    --chat-input-bg: var(--gray-900);
+    --chat-suggestion: var(--gray-850);
+
+    /* Sidebar colors for light theme */
+    --sidebar-background: var(--gray-900);
+    --sidebar-foreground: var(--gray-200);
+    --sidebar-border: var(--gray-700);
+    --sidebar-hover: var(--gray-850);
+
+    /* Gradients for light theme */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--gray-850)), hsl(var(--gray-800)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--gray-900)), hsl(var(--gray-850)));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .story-link {
+    @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+  
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+}
